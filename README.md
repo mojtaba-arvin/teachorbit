@@ -1,4 +1,29 @@
-# GitHub Repository Bootstrap
+# TeachOrbit
+
+**Status: candidate — product readiness is deferred.**
+
+TeachOrbit is a proposed university teaching and assessment workspace for instructors to plan courses and sessions, create assignments and projects, design assessment criteria, support feedback, and identify class learning gaps while keeping academic judgment with educators.
+
+This repository is a prepared engineering foundation only. It does not currently manage courses, create assessments, grade student work, analyze learning gaps, or integrate with university systems. No institution, instructor workflow, student dataset, approved rubric, or validated learning-outcome baseline is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and direct evidence for distinct instructor, department, and institutional buyer workflows.
+- A defined pedagogical model, course/session structures, learning outcomes, assessment rubrics, and educator review process.
+- Explicit academic-integrity rules for AI assistance, plagiarism/attribution, authorship, and assessment design.
+- Clear human authority: educators retain final control over grading, progression, accommodations, and consequential academic decisions.
+- Student-data rights and governance, privacy, consent, tenant isolation, role-based access, retention/deletion, export, audit, and breach response.
+- Accessibility and accommodation requirements, localization, and support for diverse learning needs.
+- Validated assessment criteria, representative permissioned fixtures, inter-rater reliability, bias/error analysis, and reproducible learning-outcome evaluation.
+- Evidence of non-overlap with document, knowledge, learning-assessment, experimentation, competency, and AI-evaluation capabilities.
+- An approved distribution/support model and legally reviewed naming strategy.
+
+**Naming status:** TeachOrbit is provisional and not legally or commercially cleared.
+
+Do not use this repository for automated high-stakes grading or student progression decisions. No assessment validity, learning improvement, academic-integrity detection accuracy, or institutional approval is claimed.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
