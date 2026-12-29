@@ -1,131 +1,126 @@
-# Project Positioning and Repository Metadata
+# TeachOrbit — Project Positioning and Repository Metadata
 
-This document records the evidence-based product description and public discovery metadata for GitHub Repository Bootstrap. It is intended to keep the README, GitHub repository About section, talks, and release descriptions consistent.
+This document records the proposed product position and public discovery metadata for TeachOrbit. Keep it aligned with the [README](../README.md) and [product-readiness decision](PRODUCT-READINESS.md).
 
 ## One-sentence description
 
-GitHub Repository Bootstrap is a GitHub-native foundation for creating and adopting repositories, safely evolving shared engineering standards, and coordinating recoverable agent work through repository-owned state and a single canonical workflow writer.
+TeachOrbit is a proposed university teaching and assessment workspace for instructor-led course planning, assignments and projects, assessment criteria, feedback, and class-level learning insight.
 
-## The problem
+**Maturity:** candidate concept; product implementation and release are deferred. The repository is an engineering foundation, not a functioning learning-management or assessment service.
 
-A repository template is effective at project creation, but it does not by itself solve the ongoing maintenance of shared engineering practices.
+**Naming status:** TeachOrbit is provisional and not legally or commercially cleared. Naming clearance is a readiness gate.
 
-Teams and individual maintainers commonly face three related problems:
+## The problem space
 
-1. Repeating the same baseline setup across repositories creates maintenance drift.
-2. Blindly synchronizing template files can overwrite destination-specific work or governance.
-3. Moving all lifecycle decisions into a central service can create operational coupling and a new control-plane dependency.
-4. Agent work is fragile across crashes, lost context, and concurrent runs; external managers and state stores solve this by taking repository ownership away from the destination.
+Instructors may need to coordinate course and session plans, learning outcomes, assignments, assessment criteria, feedback, and evidence about class learning. These activities can be distributed across separate systems and documents, making it difficult to preserve traceability between intended learning, assessment, feedback, and educator decisions.
 
-Bootstrap addresses shared-baseline maintenance and agent-work recovery while preserving destination ownership and autonomy.
+A useful workspace would need to support educators without replacing their academic judgment or presenting incomplete activity data as a definitive measure of learning.
 
-## What the project provides
+The primary buyer, institution type, teaching context, and first validated instructor workflow remain undecided.
 
-### Initialize new repositories
+## Proposed capability
 
-A new repository can be created from the GitHub template and then initialized through a destination-owned workflow. Initialization is proposed as a pull request and requires destination-side review. GitHub template creation does not copy repository settings, secrets, permissions, or Actions configuration; those remain explicit destination setup and verification tasks.
+Subject to educator and institutional evidence, the concept may support:
 
-### Adopt existing repositories
+- Course and session planning aligned with explicit learning outcomes.
+- Assignment and project design with transparent assessment criteria.
+- Feedback workflows that help educators provide actionable guidance.
+- Review of class-level learning evidence and potential gaps.
+- Traceable educator review, moderation, and academic decisions.
 
-An existing project does not need to be recreated. Adoption observes a bounded set of relevant paths at an exact destination commit, produces a read-only plan, classifies ownership, and proposes compatible Bootstrap capabilities and a destination manifest through a reviewable pull request. Project-specific files are preserved; ambiguous collisions fail closed.
+These are proposed workflow areas, not shipped capabilities. The pedagogical model, course structures, assessment types, and initial user journey must be validated rather than inferred from the repository name.
 
-### Update shared capabilities
+## Academic authority and integrity
 
-Adopters can select an immutable Bootstrap source commit. The updater compares only explicitly `bootstrap-managed` paths, uses recorded content digests to detect local drift, and creates a destination pull request for eligible changes. It does not silently synchronize every repository, delete removed files, overwrite local edits, write directly to the default branch, or merge/enable Auto-merge as part of Apply. After exact PR read-back, the invoking agent may enable Auto-merge separately when all destination-required gates remain enforced.
+Educators retain final authority over grading, progression, accommodations, feedback, and consequential academic decisions. TeachOrbit is not proposed as an autonomous grading or student-progression system.
 
-## Core engineering ideas
+Any future AI assistance needs explicit policies for permitted assistance, authorship, attribution, plagiarism concerns, and assessment design. A generated signal must not be presented as proof of misconduct, competence, or learning achievement without validated evidence and human review.
 
-- **Ownership-aware updates:** `bootstrap-managed`, `repository-owned`, `owner-managed`, and `externally-managed` paths have distinct authority boundaries.
-- **Immutable provenance:** source revisions and destination base commits are pinned so a plan has a reproducible input state.
-- **Digest-based drift detection:** existing content is compared with recorded and expected digests; unexpected local changes become conflicts.
-- **Preview/apply separation:** planning is read-only; apply is bound to the exact destination base, plan digest, and idempotency key.
-- **Concurrency and retry safety:** stale destination state is rejected; retries reuse only matching work rather than overwriting divergent branches.
-- **Pull-request governance:** destination CI and maintainers retain final acceptance and merge authority.
-- **Read-back verification:** the resulting PR head, changed paths, file modes, and content digests are checked before completion is claimed.
-- **Decoupled components:** Bootstrap owns its public baseline and update contract; Gateway can provide authorized orchestration; the destination owns its application, settings, credentials, and final decisions.
-- **Repository-native recovery:** one dedicated open Issue stores the compact Pending Work index; one destination-owned event workflow is its canonical writer; agents read and resume rather than publish state.
-- **Serialized writer and atomic claims:** GitHub Actions concurrency control serializes snapshot publication; deterministic Issue refs use GitHub's atomic create-ref operation to converge concurrent claims.
-- **Rebuild, do not replay:** each refresh reconstructs the snapshot from current GitHub Issues, PRs, and branches. Partial coverage is explicit and never interpreted as proof of absence.
-- **Fail-closed relationships:** ambiguous or unknown links between Issues, branches, and PRs require inspection; stale/orphaned work is not automatically deleted or overwritten.
+Assessment validity must be demonstrated for each intended use. Rubric consistency, inter-rater reliability, bias/error analysis, and reproducible evaluation are prerequisites for stronger claims.
+
+## Student-data privacy and accessibility
+
+Student records, submissions, feedback, accommodations, and learning evidence require explicit data rights and institutional authorization. A future implementation must address privacy, consent, tenant isolation, role-based access, data minimization, retention/deletion, export, audit, and breach response.
+
+Accessibility, accommodations, localization, and support for diverse learning needs must be built into the product and assessment model. Accessibility cannot be treated as a later presentation-layer enhancement.
 
 ## Intended audience
 
-- Senior and Staff engineers maintaining multiple repositories.
-- Tech leads responsible for consistent engineering practices across projects.
-- Platform and developer-experience engineers building lightweight, GitHub-native paved roads.
-- Teams introducing repository-aware AI coding agents and reusable Agent Skills under explicit governance.
+Candidate users may include instructors, teaching teams, departments, and institutional academic leaders. These are exploratory audiences, not confirmed customers or validated buyers.
 
-The project is especially relevant when maintainers want reusable standards but cannot accept destructive template synchronization or mandatory centralized runtime infrastructure.
+Institution type, course model, teaching discipline, assessment practices, procurement path, and the first measurable workflow require direct validation.
 
-## Relationship to current engineering trends
+## What TeachOrbit is not
 
-Bootstrap has meaningful overlap with several established areas, but should not be described as a complete product in each category:
+- Not a currently operating learning-management or assessment service.
+- Not an autonomous high-stakes grading or student-progression system.
+- Not proof of academic misconduct or plagiarism.
+- Not a guarantee of learning improvement or assessment validity.
+- Not a substitute for educator judgment or institutional academic governance.
+- Not an approved institutional integration or a legally cleared brand.
 
-| Area | Relationship | Accurate claim |
-|---|---|---|
-| Platform Engineering | Provides reusable repository capabilities and a lightweight paved-road foundation. | A GitHub-native building block for platform engineering, not a complete Internal Developer Platform. |
-| Golden Paths | Packages repeatable repository conventions, workflows, and engineering guidance. | Supports reusable, adaptable engineering paths without forcing every repository to be identical. |
-| Developer Experience | Reduces repeated setup and makes shared practices discoverable and maintainable. | Improves repository onboarding and baseline maintenance. |
-| GitOps / change governance | Uses versioned inputs, declarative ownership metadata, reviewable pull requests, and verification. | Applies Git-based change-control ideas to shared repository files; it is not a general infrastructure reconciler. |
-| Agentic / AI-assisted engineering | Publishes discoverable Agent Skills and repository guidance with explicit triggers and authority boundaries, plus a repository-local recovery index for in-progress work. | Makes repository workflows more agent-operable and recoverable; it is not an autonomous agent runtime or general-purpose multi-agent scheduler. |
+## Readiness gates
 
-Use these connections to explain the engineering context, not as unsupported claims of category leadership or market adoption.
+Implementation remains **DEFER** until all material prerequisites are evidenced:
 
-## What Bootstrap is not
+1. A named accountable owner and validated instructor, department, and institutional buyer workflows.
+2. A defined pedagogical model, course/session structures, learning outcomes, assessment rubrics, and educator review process.
+3. Explicit academic-integrity rules for AI assistance, plagiarism/attribution, authorship, and assessment design.
+4. Educator authority over grading, progression, accommodations, feedback, and consequential academic decisions.
+5. Student-data rights/governance, privacy, consent, tenant isolation, role access, retention/deletion, export, audit, and incident response.
+6. Accessibility, accommodations, localization, and support for diverse learning needs.
+7. Validated assessment criteria, permissioned fixtures, inter-rater reliability, bias/error analysis, and reproducible learning-outcome evaluation.
+8. Non-overlap analysis against document, knowledge, learning-assessment, experimentation, competency, and AI-evaluation capabilities.
+9. An approved distribution/support model and legally reviewed naming strategy.
 
-- Not a repository fleet manager, inventory dashboard, or continuous drift-monitoring service.
-- Not an external control plane, hosted state server, external queue, or central database for Pending Work. The writer queue is GitHub Actions concurrency; the state record is a GitHub Issue in the destination repository.
-- Not a transactional event ledger or strongly consistent task database; the recovery index is eventually consistent and explicitly records incomplete coverage.
-- Not a general-purpose repository lifecycle manager.
-- Not a mechanism for forcing every adopter to the same version or automatically rolling out changes.
-- Not a replacement for destination CI, branch protection, code review, or maintainer judgment.
-- Not a complete Internal Developer Platform or autonomous AI-agent runtime.
+## Deferred decisions
+
+Do not infer the following from the repository name or engineering scaffold:
+
+- Primary buyer, institution type, teaching discipline, and first workflow.
+- Pedagogical model, course/session hierarchy, and learning-outcome representation.
+- Assessment types, rubric semantics, moderation, and feedback policy.
+- AI assistance boundaries, authorship/attribution policy, and academic-integrity process.
+- Student-data sources, rights, consent, retention, and institutional security requirements.
+- Accessibility and accommodation requirements for the target institutions.
+- Distribution, support, integration, and final brand.
 
 ## Recommended GitHub About metadata
 
 ### Description
 
-Use this concise description in the repository About field:
+Proposed description:
 
-> GitHub-native repository standards and agent work recovery: one repo-local state Issue, one canonical workflow writer, no external state plane.
+> University teaching and assessment workspace concept for course planning, assignments, educator feedback, and learning insight.
+
+This describes the proposed scope only; it must not imply that teaching or assessment workflows are implemented.
 
 ### Website
 
-Do not set a separate Website URL until the project has a dedicated documentation site or maintained demo. The README and architecture documents already provide the canonical project entry points; linking the repository back to itself adds little value.
+Do not set a separate website until a dedicated, maintained TeachOrbit documentation site or demo exists.
 
 ### Topics
 
-Recommended initial topics, ordered by relevance:
+Suggested topics after product and naming validation:
 
-- `github-template`
-- `repository-template`
-- `platform-engineering`
-- `developer-experience`
-- `repository-governance`
-- `engineering-standards`
-- `github-actions`
-- `automation`
-- `agent-skills`
-- `ai-agents`
-- `agent-coordination`
-- `agent-recovery`
+- `education-technology`
+- `higher-education`
+- `course-planning`
+- `assessment-design`
+- `educator-tools`
+- `learning-outcomes`
+- `academic-integrity`
 
-Keep the topic set focused. Revisit it when the public feature set changes; do not add unrelated popular topics merely to chase search traffic.
+Revisit topics when verified public capabilities change. Avoid tags implying automated grading, validated learning gains, or misconduct detection.
 
 ## Public messaging
 
-### Short
+**Short:** A proposed workspace for instructor-led teaching and assessment workflows.
 
-Repository-native engineering standards and recoverable agent work—without an external control plane.
+**Medium:** TeachOrbit explores connected course planning, assignments, assessment criteria, educator feedback, and class-level learning insight while keeping academic judgment with educators.
 
-### Medium
-
-Create and adopt repositories, evolve shared engineering standards safely, and recover agent work from repository-owned state with one canonical writer, serialized refreshes, atomic claims, and fail-closed relationship checks.
-
-### Technical differentiator
-
-Unlike a file-copy template or external agent manager, Bootstrap preserves destination ownership. Its Pending Work index lives in one GitHub Issue, is rebuilt by one destination-owned workflow, and is read—not written—by agents. Serialized refreshes and atomic Git ref claims coordinate concurrent work; ambiguous or incomplete evidence fails closed. The snapshot is eventually consistent, not a transactional event log. The complete writer, refresh, claim, and recovery contract is documented in [Pending Work Recovery and Auto-merge Lifecycle](architecture/pending-work-recovery.md). Separately, versioned template updates use explicit ownership, immutable provenance, drift detection, preview/apply binding, and reviewed pull requests.
+**Technical differentiator to validate:** Traceable links between learning outcomes, assessment criteria, feedback, and educator decisions may help teaching teams review the learning process. This remains a hypothesis until validated workflows, permissioned data, and reproducible assessment evidence exist.
 
 ## Evidence required for stronger claims
 
-Before claiming broad adoption, measurable productivity gains, production-grade compatibility across all agent hosts, or complete end-to-end Gateway operation, publish corresponding evidence. Tests establish deterministic behavior for covered cases; live adopter evidence requires authorized destination runs, reviewed pull requests, exact-head verification, and destination read-back.
+Do not claim assessment validity, grading accuracy, learning improvement, academic-integrity detection accuracy, institutional approval, or customer adoption without corresponding evidence. Permissioned evaluation, inter-rater reliability, bias/error analysis, accessibility validation, privacy/security review, and educator governance are prerequisites.
